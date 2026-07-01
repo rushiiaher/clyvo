@@ -33,7 +33,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: brightness(0.38) saturate(0.6);
+      filter: brightness(0.75) saturate(0.85) contrast(1.05);
       transform: scale(1.04);
       animation: slowZoom 20s ease-in-out infinite alternate;
     }
@@ -48,8 +48,8 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse at 50% 60%, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.72) 100%),
-        linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.15) 40%, rgba(0,0,0,0.7) 100%);
+        radial-gradient(ellipse at 50% 60%, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.55) 100%),
+        linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.05) 40%, rgba(0,0,0,0.55) 100%);
     }
 
     .page {
@@ -348,44 +348,6 @@
       margin-bottom: 52px;
     }
 
-    .countdown {
-      display: flex;
-      gap: 36px;
-      margin-bottom: 52px;
-    }
-
-    .count-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .count-num {
-      font-size: 42px;
-      font-weight: 700;
-      color: var(--white);
-      line-height: 1;
-      min-width: 60px;
-      text-align: center;
-    }
-
-    .count-label {
-      font-size: 9px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--off-white);
-      opacity: 0.55;
-    }
-
-    .count-sep {
-      font-size: 36px;
-      color: var(--white);
-      opacity: 0.3;
-      line-height: 1;
-      padding-top: 4px;
-    }
-
     .notify-form {
       display: flex;
       gap: 0;
@@ -510,8 +472,6 @@
       nav { padding: 20px 24px; }
       .logo { height: 36px; }
       .headline { letter-spacing: 0.06em; }
-      .countdown { gap: 20px; }
-      .count-num { font-size: 32px; }
       .deco-line { display: none; }
       .notify-form input { width: 180px; }
       .services-strip { gap: 20px; }
@@ -593,28 +553,6 @@
         <span class="service-tag">Video Production</span>
       </div>
 
-      <div class="countdown" id="countdown">
-        <div class="count-item">
-          <span class="count-num" id="days">00</span>
-          <span class="count-label">Days</span>
-        </div>
-        <span class="count-sep">:</span>
-        <div class="count-item">
-          <span class="count-num" id="hours">00</span>
-          <span class="count-label">Hours</span>
-        </div>
-        <span class="count-sep">:</span>
-        <div class="count-item">
-          <span class="count-num" id="mins">00</span>
-          <span class="count-label">Minutes</span>
-        </div>
-        <span class="count-sep">:</span>
-        <div class="count-item">
-          <span class="count-num" id="secs">00</span>
-          <span class="count-label">Seconds</span>
-        </div>
-      </div>
-
       <form class="notify-form" onsubmit="handleNotify(event)">
         <input type="email" placeholder="Your email address" required id="emailInput" />
         <button type="submit">Notify Me</button>
@@ -635,22 +573,6 @@
   </div>
 
   <script>
-    const TARGET = new Date('2025-09-01T00:00:00').getTime();
-    function pad(n) { return String(n).padStart(2, '0'); }
-    function tick() {
-      const diff = TARGET - Date.now();
-      if (diff <= 0) {
-        ['days','hours','mins','secs'].forEach(id => document.getElementById(id).textContent = '00');
-        return;
-      }
-      document.getElementById('days').textContent  = pad(Math.floor(diff / 86400000));
-      document.getElementById('hours').textContent = pad(Math.floor((diff % 86400000) / 3600000));
-      document.getElementById('mins').textContent  = pad(Math.floor((diff % 3600000)  / 60000));
-      document.getElementById('secs').textContent  = pad(Math.floor((diff % 60000)    / 1000));
-    }
-    tick();
-    setInterval(tick, 1000);
-
     (function () {
       const secDeg = 360 / 60;
       const minDeg = 360 / 60;

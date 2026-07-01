@@ -115,49 +115,215 @@
       margin-bottom: 38px;
     }
 
-    .clock-ring {
+    .clock-outer {
       position: relative;
       width: 220px;
       height: 220px;
       margin-bottom: 36px;
     }
 
-    .clock-ring svg {
+    .clock-inner, .mins-box, .clock-hands-box {
+      position: relative;
+      height: 100%;
+      width: 100%;
+    }
+
+    .clock-hands-box {
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .mins-box span {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      margin: auto;
+      display: block;
+      height: 100%;
+      width: 1px;
+    }
+
+    .mins-box span::before,
+    .mins-box span::after {
+      content: '';
+      display: block;
+      position: absolute;
+      height: 7px;
+      width: 1px;
+      background: #f1c40f;
+    }
+
+    .mins-box span::before {
+      top: 0;
+      animation: jumpTicks 600ms 10 ease-in-out;
+    }
+
+    .mins-box span::after {
+      bottom: 0;
+      animation: jumpTicks1 600ms 10 ease-in-out;
+    }
+
+    .mins-box span:nth-child(5)::before,  .mins-box span:nth-child(5)::after,
+    .mins-box span:nth-child(10)::before, .mins-box span:nth-child(10)::after,
+    .mins-box span:nth-child(15)::before, .mins-box span:nth-child(15)::after,
+    .mins-box span:nth-child(20)::before, .mins-box span:nth-child(20)::after,
+    .mins-box span:nth-child(25)::before, .mins-box span:nth-child(25)::after,
+    .mins-box span:nth-child(30)::before, .mins-box span:nth-child(30)::after {
+      height: 15px;
+    }
+
+    .mins-box span:nth-child(1)  { transform: rotate(6deg); }
+    .mins-box span:nth-child(2)  { transform: rotate(12deg); }
+    .mins-box span:nth-child(3)  { transform: rotate(18deg); }
+    .mins-box span:nth-child(4)  { transform: rotate(24deg); }
+    .mins-box span:nth-child(5)  { transform: rotate(30deg); }
+    .mins-box span:nth-child(6)  { transform: rotate(36deg); }
+    .mins-box span:nth-child(7)  { transform: rotate(42deg); }
+    .mins-box span:nth-child(8)  { transform: rotate(48deg); }
+    .mins-box span:nth-child(9)  { transform: rotate(54deg); }
+    .mins-box span:nth-child(10) { transform: rotate(60deg); }
+    .mins-box span:nth-child(11) { transform: rotate(66deg); }
+    .mins-box span:nth-child(12) { transform: rotate(72deg); }
+    .mins-box span:nth-child(13) { transform: rotate(78deg); }
+    .mins-box span:nth-child(14) { transform: rotate(84deg); }
+    .mins-box span:nth-child(15) { transform: rotate(90deg); }
+    .mins-box span:nth-child(16) { transform: rotate(96deg); }
+    .mins-box span:nth-child(17) { transform: rotate(102deg); }
+    .mins-box span:nth-child(18) { transform: rotate(108deg); }
+    .mins-box span:nth-child(19) { transform: rotate(114deg); }
+    .mins-box span:nth-child(20) { transform: rotate(120deg); }
+    .mins-box span:nth-child(21) { transform: rotate(126deg); }
+    .mins-box span:nth-child(22) { transform: rotate(132deg); }
+    .mins-box span:nth-child(23) { transform: rotate(138deg); }
+    .mins-box span:nth-child(24) { transform: rotate(144deg); }
+    .mins-box span:nth-child(25) { transform: rotate(150deg); }
+    .mins-box span:nth-child(26) { transform: rotate(156deg); }
+    .mins-box span:nth-child(27) { transform: rotate(162deg); }
+    .mins-box span:nth-child(28) { transform: rotate(168deg); }
+    .mins-box span:nth-child(29) { transform: rotate(174deg); }
+    .mins-box span:nth-child(30) { transform: rotate(180deg); }
+
+    .mins-box span:nth-child(1)::before,  .mins-box span:nth-child(1)::after  { animation-delay: 20ms; }
+    .mins-box span:nth-child(2)::before,  .mins-box span:nth-child(2)::after  { animation-delay: 40ms; }
+    .mins-box span:nth-child(3)::before,  .mins-box span:nth-child(3)::after  { animation-delay: 60ms; }
+    .mins-box span:nth-child(4)::before,  .mins-box span:nth-child(4)::after  { animation-delay: 80ms; }
+    .mins-box span:nth-child(5)::before,  .mins-box span:nth-child(5)::after  { animation-delay: 100ms; }
+    .mins-box span:nth-child(6)::before,  .mins-box span:nth-child(6)::after  { animation-delay: 120ms; }
+    .mins-box span:nth-child(7)::before,  .mins-box span:nth-child(7)::after  { animation-delay: 140ms; }
+    .mins-box span:nth-child(8)::before,  .mins-box span:nth-child(8)::after  { animation-delay: 160ms; }
+    .mins-box span:nth-child(9)::before,  .mins-box span:nth-child(9)::after  { animation-delay: 180ms; }
+    .mins-box span:nth-child(10)::before, .mins-box span:nth-child(10)::after { animation-delay: 200ms; }
+    .mins-box span:nth-child(11)::before, .mins-box span:nth-child(11)::after { animation-delay: 220ms; }
+    .mins-box span:nth-child(12)::before, .mins-box span:nth-child(12)::after { animation-delay: 240ms; }
+    .mins-box span:nth-child(13)::before, .mins-box span:nth-child(13)::after { animation-delay: 260ms; }
+    .mins-box span:nth-child(14)::before, .mins-box span:nth-child(14)::after { animation-delay: 280ms; }
+    .mins-box span:nth-child(15)::before, .mins-box span:nth-child(15)::after { animation-delay: 300ms; }
+    .mins-box span:nth-child(16)::before, .mins-box span:nth-child(16)::after { animation-delay: 320ms; }
+    .mins-box span:nth-child(17)::before, .mins-box span:nth-child(17)::after { animation-delay: 340ms; }
+    .mins-box span:nth-child(18)::before, .mins-box span:nth-child(18)::after { animation-delay: 360ms; }
+    .mins-box span:nth-child(19)::before, .mins-box span:nth-child(19)::after { animation-delay: 380ms; }
+    .mins-box span:nth-child(20)::before, .mins-box span:nth-child(20)::after { animation-delay: 400ms; }
+    .mins-box span:nth-child(21)::before, .mins-box span:nth-child(21)::after { animation-delay: 420ms; }
+    .mins-box span:nth-child(22)::before, .mins-box span:nth-child(22)::after { animation-delay: 440ms; }
+    .mins-box span:nth-child(23)::before, .mins-box span:nth-child(23)::after { animation-delay: 460ms; }
+    .mins-box span:nth-child(24)::before, .mins-box span:nth-child(24)::after { animation-delay: 480ms; }
+    .mins-box span:nth-child(25)::before, .mins-box span:nth-child(25)::after { animation-delay: 500ms; }
+    .mins-box span:nth-child(26)::before, .mins-box span:nth-child(26)::after { animation-delay: 520ms; }
+    .mins-box span:nth-child(27)::before, .mins-box span:nth-child(27)::after { animation-delay: 540ms; }
+    .mins-box span:nth-child(28)::before, .mins-box span:nth-child(28)::after { animation-delay: 560ms; }
+    .mins-box span:nth-child(29)::before, .mins-box span:nth-child(29)::after { animation-delay: 580ms; }
+    .mins-box span:nth-child(30)::before, .mins-box span:nth-child(30)::after { animation-delay: 600ms; }
+
+    .clock-hands-box span {
+      display: block;
+      position: absolute;
+      height: 100%;
+      width: 1px;
+      left: 0;
+      right: 0;
+      margin: auto;
+      transition: all 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .clock-hands-box span::before { border-radius: 5px; }
+
+    .clock-hands-box .sec-hand::before {
+      content: '';
+      display: block;
+      position: absolute;
+      background: var(--red);
+      height: 103px;
+      top: 7px;
+      width: 1px;
+    }
+
+    .clock-hands-box .min-hand::before {
+      content: '';
+      display: block;
+      position: absolute;
+      background: #d35400;
+      height: 88px;
+      top: 22px;
+      width: 3px;
+    }
+
+    .clock-hands-box .hour-hand::before {
+      content: '';
+      display: block;
+      position: absolute;
+      background: #f39c12;
+      height: 70px;
+      top: 40px;
+      width: 5px;
+    }
+
+    .center-dot {
+      position: absolute;
+      display: block;
+      top: 50%;
+      left: 0;
+      right: 0;
+      margin: auto;
+      height: 15px;
+      width: 15px;
+      border-radius: 50%;
+      transform: translateY(-50%);
+      background: #f1c40f;
+      z-index: 2;
+    }
+
+    .center-dot::before {
+      content: '';
+      display: block;
+      position: absolute;
+      border-radius: 50%;
       width: 100%;
       height: 100%;
-      animation: rotateSlow 60s linear infinite;
+      z-index: 1;
+      left: 0;
+      right: 0;
+      margin: auto;
+      transform: translateY(-50%);
+      transform-origin: center center;
+      animation: rippleAnim 1s infinite ease-in-out;
+      background: #f1c40f;
     }
 
-    @keyframes rotateSlow {
-      to { transform: rotate(360deg); }
+    @keyframes jumpTicks {
+      from { transform: translateY(-10px); background: #3498db; }
+      to   { transform: translateY(0); }
     }
 
-    .accent-lines {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
+    @keyframes jumpTicks1 {
+      from { transform: translateY(10px); background: #3498db; }
+      to   { transform: translateY(0); }
     }
 
-    .accent-lines::before,
-    .accent-lines::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 90px;
-      height: 1.5px;
-      background: var(--white);
-      opacity: 0.9;
-      transform-origin: left center;
-    }
-
-    .accent-lines::before {
-      transform: rotate(-45deg) translateY(-1px);
-    }
-
-    .accent-lines::after {
-      background: var(--red);
-      transform: rotate(45deg) translateY(-1px);
+    @keyframes rippleAnim {
+      from { opacity: 1; transform: scale(1); }
+      to   { opacity: 0; transform: scale(2.5); }
     }
 
     .headline {
@@ -394,23 +560,23 @@
     <main class="hero">
       <p class="eyebrow">Our new site is</p>
 
-      <div class="clock-ring">
-        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="100" cy="100" r="96" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
-          <g stroke="rgba(255,255,255,0.45)" stroke-width="1.2">
-            <line x1="100" y1="6"  x2="100" y2="22"/>
-            <line x1="100" y1="178" x2="100" y2="194"/>
-            <line x1="6"   y1="100" x2="22"  y2="100"/>
-            <line x1="178" y1="100" x2="194" y2="100"/>
-            <line x1="32"  y1="32"  x2="43"  y2="43"/>
-            <line x1="157" y1="157" x2="168" y2="168"/>
-            <line x1="168" y1="32"  x2="157" y2="43"/>
-            <line x1="43"  y1="157" x2="32"  y2="168"/>
-          </g>
-          <circle cx="100" cy="100" r="72" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="4 6"/>
-          <circle cx="100" cy="100" r="3" fill="rgba(255,255,255,0.6)"/>
-        </svg>
-        <div class="accent-lines"></div>
+      <div class="clock-outer">
+        <div class="clock-inner">
+          <div class="mins-box">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="clock-hands-box">
+            <span class="hour-hand"></span>
+            <span class="min-hand"></span>
+            <span class="sec-hand"></span>
+          </div>
+        </div>
+        <div class="center-dot"></div>
       </div>
 
       <h1 class="headline">
@@ -484,6 +650,35 @@
     }
     tick();
     setInterval(tick, 1000);
+
+    (function () {
+      const secDeg = 360 / 60;
+      const minDeg = 360 / 60;
+      const hourDeg = 360 / 12;
+      const secHand = document.querySelector('.clock-hands-box .sec-hand');
+      const minHand = document.querySelector('.clock-hands-box .min-hand');
+      const hourHand = document.querySelector('.clock-hands-box .hour-hand');
+
+      const now = new Date();
+      let currentSec = now.getSeconds();
+      let currentMin = now.getMinutes();
+      let currentHour = now.getHours() * hourDeg + currentMin * 0.5;
+
+      secHand.style.transform = `rotate(${secDeg * currentSec}deg)`;
+      minHand.style.transform = `rotate(${minDeg * currentMin}deg)`;
+      hourHand.style.transform = `rotate(${currentHour}deg)`;
+
+      setInterval(() => {
+        currentSec += 1;
+        secHand.style.transform = `rotate(${secDeg * currentSec}deg)`;
+        if (new Date().getSeconds() === 0) {
+          currentMin += 1;
+          minHand.style.transform = `rotate(${minDeg * currentMin}deg)`;
+          currentHour += 0.5;
+          hourHand.style.transform = `rotate(${currentHour}deg)`;
+        }
+      }, 1000);
+    })();
 
     function handleNotify(e) {
       e.preventDefault();
